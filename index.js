@@ -26,6 +26,7 @@ export { default as ImageModule } from "./ImageModule.js";
 export { default as LineModule } from "./LineModule.js";
 export { default as MeshModule } from "./MeshModule.js";
 export { default as OPrimitiveModule } from "./OPrimitiveModule.js";
+export { default as PingModule } from "./PingModule.js";
 export { default as ObjectModule } from "./ObjectModule.js";
 export { default as PointLightModule } from "./PointLightModule.js";
 export { default as PointsModule } from "./PointsModule.js";

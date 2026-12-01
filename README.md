@@ -46,6 +46,7 @@ Copy `Core/TemplateModule.js`, which has the full checklist:
 |---|---|---|
 | ScalarModule, Vector3Module, TextModule, SwitchModule, TriggerModule | ModuleCore | value, vec3, string, boolean, event |
 | TextLogModule | ModuleCore | ordered text entries |
+| PingModule | ModuleCore | ping / pong round trips to every peer ( and the server ), local only |
 | LineModule | ModuleCore | origin / end |
 | TransformModule | ModuleCore | translation, rotation, scale |
 | CameraModule, DisplaysModule | TransformModule | |
