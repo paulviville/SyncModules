@@ -1,10 +1,10 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
-import TransformModule from "./TransformModule.js";
+import ObjectModule from "./ObjectModule.js";
 
 /**
- * Image ( data URL or URL ) placed with a transform.
+ * Image ( data URL or URL ) placed in the scene graph.
  */
-export default class ImageModule extends TransformModule {
+export default class ImageModule extends ObjectModule {
 	static type = "ImageModule";
 	static commands = {
 		...super.commands,

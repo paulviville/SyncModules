@@ -17,6 +17,11 @@ export default class ObjectModule extends TransformModule {
 		removeChildren: "REMOVE_CHILDREN",
 	};
 
+	/// local changes, not commands: notified with setOnChange, never sent
+	static changes = Object.freeze( {
+		setParent: "SET_PARENT", /// data { parent }, set by the parent addChildren / removeChildren
+	} );
+
 	#parent = rootUUID;
 	#children = new Set( ); /// children modules UUID
 
@@ -48,10 +53,16 @@ export default class ObjectModule extends TransformModule {
 
 	/**
 	 * Internal: only set by the parent's addChildren / removeChildren.
+	 * Notifies ObjectModule.changes.setParent.
 	 * @param {string} parentUUID
 	 */
 	set _parent ( parentUUID ) {
+		if ( parentUUID == this.#parent ) {
+			return;
+		}
+
 		this.#parent = parentUUID;
+		this.onChange( ObjectModule.changes.setParent, { parent: parentUUID } );
 	}
 
 	/** @returns {boolean} duck typing for scene graph members */

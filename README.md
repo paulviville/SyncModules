@@ -47,10 +47,10 @@ Copy `Core/TemplateModule.js`, which has the full checklist:
 | TextLogModule | ModuleCore | ordered text entries |
 | LineModule | ModuleCore | origin / end |
 | TransformModule | ModuleCore | translation, rotation, scale |
-| CameraModule, DisplaysModule, ImageModule, Image360Module | TransformModule | |
+| CameraModule, DisplaysModule | TransformModule | |
 | ObjectModule | TransformModule | scene graph: parent / children |
 | AmbientLightModule, PointLightModule, SpotLightModule, DirectionalLightModule | LightModule ( ObjectModule ) | |
-| OPrimitiveModule, MeshModule | ObjectModule | |
+| OPrimitiveModule, MeshModule, ImageModule, Image360Module | ObjectModule | |
 | *Legacy*: FileModule, GLTFModule, PointsModule, BezierCurveModule, BezierPatchModule, PrimitiveModule, SkeletonModule | | kept for compatibility |
 
 ## Tests
