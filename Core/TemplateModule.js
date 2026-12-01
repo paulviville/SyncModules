@@ -1,23 +1,28 @@
-/* 
-	Template to copy to add a new module
-	Extend module core (or child of module core), inherit the commands, add the new ones, set the type.
+/*
+	Template to copy to add a new module.
 
-	in constructor add the OnCommand callbacks
-
-	specialize the get and set state
-
-	Add the new type to ModuleTypes to be callable by ModuleRegistry
+	1. Extend ModuleCore ( or a child of ModuleCore ), set the type, inherit the commands and add yours.
+	2. In the constructor, add one command handler per command.
+	3. Write one method per synchronized property: `setX ( value, sync = false )`.
+	   Convention: onChange data and command data have the same shape ( `{ x }` ).
+	4. Extend getState / setState, always calling super; guard each field with `!== undefined`
+	   ( states from older peers may not have it ).
+	5. Extend delete if the module holds references, calling super.delete( sync ) last.
+	6. Register the class in ModuleTypes and add the file to SyncModules/index.js.
 */
 
 import ModuleTypes from "./ModuleTypes.js";
 import ModuleCore from "./ModuleCore.js";
 
-/// create new class and inherit from ModuleCore, or child class of ModuleCore
+/**
+ * Example module synchronizing one string property.
+ * Not registered, only an example.
+ */
 export default class TemplateModule extends ModuleCore {
-	/// set the module type
+	/// module type, unique, used on the network to create the module
 	static type = "TemplateModule";
 
-	/// inherit parent commands and add your own
+	/// inherit parent commands and add your own, values are sent on the network: never rename
 	static commands = {
 		...super.commands,
 		templateCommand: "TEMPLATE_COMMAND",
@@ -26,58 +31,75 @@ export default class TemplateModule extends ModuleCore {
 	/// new properties of the module type
 	#templateProperty = "templateProperty";
 
-
-	constructor ( UUID ) {
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
 		/// call the parent constructor
-		super( UUID );
-		
-		/// set callbacks for new commands
-		this.setOnCommand( this.commands.templateCommand, 
+		super( UUID, label );
+
+		/// one handler per new command, calling the method without sync
+		this.setOnCommand( this.commands.templateCommand,
 			( templateData ) => this.templateMethod( templateData )
 		);
 	}
 
-	/// write one method per property to change and synchronize
+	/**
+	 * Sets the property.
+	 * @param {{ templateProperty: string }} templateData - same shape as the command data
+	 * @param {boolean} [sync] - send the command to the other peers
+	 */
 	templateMethod ( templateData, sync = false ) {
-		/// extract propreties to change from the data
+		/// extract the properties to change from the data
 		const { templateProperty } = templateData;
+		if ( templateProperty === undefined ) {
+			return;
+		}
 
-		/// call the change call back for views/gui/local changes
-		this.onChange( this.commands.templateMethod, this.transform );
+		this.#templateProperty = templateProperty;
 
-		/// if to be synchronized, output the command and the data
+		/// call the change callbacks for views / gui / local changes
+		this.onChange( this.commands.templateCommand, { templateProperty: this.templateProperty } );
+
+		/// if synchronized, output the command and the data
 		if ( sync ) {
-			this.output( this.commands.templateMethod, { templateData: templateData } );
+			this.output( this.commands.templateCommand, { templateProperty: this.templateProperty } );
 		}
 	}
 
-
+	/** @returns {string} when pertinent, return a deep copy */
 	get templateProperty ( ) {
-		/// when pertinent, return deep copy;
 		return this.#templateProperty;
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
-		return { 
+		return {
 			/// get parent state
-			...super.getState( ), 
-			/// add new calls to get the state of new properties
+			...super.getState( ),
+			/// add the new properties
 			templateProperty: this.templateProperty,
 		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
 		/// set parent state
 		super.setState( state );
-		/// add new calls to set the state of new properties
-		this.templateMethod( state.templateProperty );
+		/// set the new properties, only when present
+		if ( state.templateProperty !== undefined ) {
+			this.templateMethod( { templateProperty: state.templateProperty } );
+		}
 	}
 
-	delete ( ) { 
-		/// stuff to delete cleanly your module
+	/** @param {boolean} [sync] */
+	delete ( sync = false ) {
+		/// release what the module holds, then
+		super.delete( sync );
 	}
 }
 
-/// register the new template in the ModuleTypes
+/// register the new type in ModuleTypes
 // ModuleTypes.register( TemplateModule );
-/// commented to not add the fake module in types
+/// commented to not add the example module in types
