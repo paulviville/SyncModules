@@ -46,10 +46,12 @@ export default class ModuleCore {
 		any: "ANY",
 		setState: "SET_STATE",
 		setLabel: "SET_LABEL",
+		setLock: "SET_LOCK",
 	}
 
 	#UUID;
 	#label;
+	#lock = false;
 
 	#outputFn;
 	#commandCallbacks = new Map( ); /// command -> [ CommandCallback ]
@@ -72,6 +74,10 @@ export default class ModuleCore {
 
 		this.setOnCommand( this.commands.setLabel, ( { label } ) => {
 			this.setLabel( label );
+		} );
+
+		this.setOnCommand( this.commands.setLock, ( { lock } ) => {
+			this.setLock( lock );
 		} );
 	}
 
@@ -253,12 +259,33 @@ export default class ModuleCore {
 		}
 	}
 
+	/** @returns {boolean} */
+	get lock ( ) {
+		return this.#lock;
+	}
+
+	/**
+	 * Lock flag, synced like any property. Advisory: a locked module still accepts changes,
+	 * views, GUIs and controllers decide what locked means ( not pickable, read only ... ).
+	 * @param {boolean} lock
+	 * @param {boolean} [sync]
+	 */
+	setLock ( lock, sync = false ) {
+		this.#lock = Boolean( lock );
+
+		this.onChange( this.commands.setLock, { lock: this.lock } );
+
+		if ( sync ) {
+			this.output( this.commands.setLock, { lock: this.lock } );
+		}
+	}
+
 	/**
 	 * Full state, extend in children: `{ ...super.getState( ), myField }`.
 	 * @returns {Object}
 	 */
 	getState ( ) {
-		return { label: this.#label };
+		return { label: this.#label, lock: this.#lock };
 	}
 
 	/**
@@ -269,6 +296,9 @@ export default class ModuleCore {
 	setState ( state ) {
 		if ( state.label !== undefined ) {
 			this.setLabel( state.label );
+		}
+		if ( state.lock !== undefined ) {
+			this.setLock( state.lock );
 		}
 	}
 

@@ -20,6 +20,7 @@ Import `index.js` once: it registers every module type. `ModulesRegistry` can on
 - **Received commands**: `input( payload )` calls the same method with `sync = false`, so a remote change is never sent back. A handler that throws is reported with `console.error` and does not throw further.
 - **Payload**: `{ moduleUUID, timestamp, command, data }`. Command strings and data shapes are the wire format: never rename them, because deployed peers depend on them.
 - **State**: `getState( )` / `setState( state )` carry the full state, and `outputState( )` makes a `SET_STATE` payload for late joiners. `setState` only applies the fields that are present, because older peers send partial states.
+- **Lock**: every module has a synced `lock` flag ( `setLock( lock, sync )`, command `SET_LOCK`, in the state ). It is advisory: modules still accept changes, views / GUIs / controllers decide what locked means. GLTFModule keeps sending its legacy `LOCK` command.
 - **Registry**: `ModulesRegistry` is itself a module (fixed UUID `00000000-0000-0000-0000-000000000000`) that syncs `ADD_MODULE` / `REMOVE_MODULE`.
 
 ## Listening to changes

@@ -24,7 +24,6 @@ export default class GLTFModule extends FileModule {
 
 	#sceneGraph = new SceneGraph( );
 	#nodesMap = new Map( );
-	#lock = false; 
 
 	constructor ( UUID, label ) {
 		super( UUID, label );
@@ -106,8 +105,14 @@ export default class GLTFModule extends FileModule {
 		}
 	}
 
+	/**
+	 * Stored by ModuleCore ( notifies commands.setLock too ), sent as LOCK: the command deployed
+	 * peers know for GLTFModule.
+	 * @param {boolean} lock
+	 * @param {boolean} [sync]
+	 */
 	setLock ( lock, sync = false ) {
-		this.#lock = lock;
+		super.setLock( lock );
 
 		this.onChange( this.commands.lock, { lock: this.lock } );
 
@@ -120,16 +125,11 @@ export default class GLTFModule extends FileModule {
         return this.#sceneGraph.nodes;
     }
 
-	get lock ( ) {
-		return this.#lock;
-	}
-
 	getState ( ) {
 		return { 
 			...super.getState( ),
 			nodesMap: this.nodesMap,
 			nodes: this.#sceneGraph.nodes,
-			lock: this.lock,
 		};
 	}
 
@@ -140,9 +140,6 @@ export default class GLTFModule extends FileModule {
 		}
 		if ( state.nodes !== undefined ) {
 			this.setNodes( state.nodes, false );
-		}
-		if ( state.lock !== undefined ) {
-			this.setLock( state.lock, false );
 		}
 	}
 }
