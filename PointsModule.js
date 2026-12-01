@@ -16,6 +16,7 @@ export default class PointsModule extends ModuleCore {
 	}
 
 	#points = new Map( ); /// UUID -> [ x, y, z ]
+	/// onChange data is { points: every point }, not only the changed ones
 	/*	point = { UUID : uuid, position: [x, y, z] } */
 
 	constructor ( UUID, label ) {
@@ -61,7 +62,7 @@ export default class PointsModule extends ModuleCore {
 			this.#points.set( UUID, positionCopy );
 		});
 
-		this.onChange( this.commands.addPoints, this.points );
+		this.onChange( this.commands.addPoints, { points: this.points } );
 
 		if ( sync ) {
 			this.output( this.commands.addPoints, { points: points } );
@@ -74,7 +75,7 @@ export default class PointsModule extends ModuleCore {
 			this.#points.delete( UUID );
 		});
 
-		this.onChange( this.commands.removePoints, this.points );
+		this.onChange( this.commands.removePoints, { points: this.points } );
 
 		if ( sync ) {
 			this.output( this.commands.removePoints, { points: points } );
@@ -91,7 +92,7 @@ export default class PointsModule extends ModuleCore {
 			}
 		});
 
-		this.onChange( this.commands.updatePoints, this.points );
+		this.onChange( this.commands.updatePoints, { points: this.points } );
 
 		if ( sync ) {
 			this.output( this.commands.updatePoints, { points: points } );
@@ -102,7 +103,7 @@ export default class PointsModule extends ModuleCore {
 	clear ( sync = false ) {
 		this.#points.clear( );
 
-		this.onChange( this.commands.clear, this.points );
+		this.onChange( this.commands.clear, { points: this.points } );
 
 		if ( sync ) {
 			this.output( this.commands.clear, { } );

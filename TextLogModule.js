@@ -87,7 +87,7 @@ export default class TextLogModule extends ModuleCore {
 		}
 		this.#textLogs.set( UUID, { UUID, text, id } );
 
-		this.onChange( this.commands.addText, this.getTextLog( UUID ) );
+		this.onChange( this.commands.addText, { textLog: this.getTextLog( UUID ) } );
 
 		if ( sync ) {
 			this.output( this.commands.addText, { textLog: this.getTextLog( UUID ) } );
@@ -108,7 +108,7 @@ export default class TextLogModule extends ModuleCore {
 		this.#textList = this.#textList.filter( logUUID => logUUID != UUID );
 		this.#textLogs.delete( UUID );
 
-		this.onChange( this.commands.removeText, { UUID } );
+		this.onChange( this.commands.removeText, { textLog: { UUID } } );
 
 		if ( sync ) {
 			this.output( this.commands.removeText, { textLog: { UUID } } );
@@ -130,7 +130,7 @@ export default class TextLogModule extends ModuleCore {
 
 		this.#textLogs.set( UUID, { ...previous, text } );
 
-		this.onChange( this.commands.updateText, this.getTextLog( UUID ) );
+		this.onChange( this.commands.updateText, { textLog: this.getTextLog( UUID ) } );
 
 		if ( sync ) {
 			this.output( this.commands.updateText, { textLog: this.getTextLog( UUID ) } );

@@ -31,7 +31,7 @@ export default class DirectionalLightModule extends LightModule {
 	 */
 	setTarget ( target, sync = false ) {
 		this.#target.forEach( ( _, i ) => this.#target[ i ] = target[ i ] || 0 );
-		this.onChange( this.commands.setTarget, this.target );
+		this.onChange( this.commands.setTarget, { target: this.target } );
 
 		if ( sync ) {
 			this.output( this.commands.setTarget, { target: this.target } );

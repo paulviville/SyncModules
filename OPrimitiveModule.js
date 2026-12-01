@@ -68,7 +68,7 @@ export default class OPrimitiveModule extends ObjectModule {
 
 		this.#primitive = primitive;
 
-		this.onChange( this.commands.setPrimitive, primitive );
+		this.onChange( this.commands.setPrimitive, { primitive: this.primitive } );
 
 		if ( sync ) {
 			this.output( this.commands.setPrimitive, { primitive: this.primitive } );
@@ -82,7 +82,7 @@ export default class OPrimitiveModule extends ObjectModule {
 	setColor ( color, sync = false ) {
 		this.#color.forEach( ( _, i ) => this.#color[ i ] = color[ i ] || 0 );
 
-		this.onChange( this.commands.setColor, this.color );
+		this.onChange( this.commands.setColor, { color: this.color } );
 
 		if ( sync ) {
 			this.output( this.commands.setColor, { color: this.color } );

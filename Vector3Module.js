@@ -31,7 +31,7 @@ export default class Vector3Module extends ModuleCore {
 	 */
 	updateVector ( vector, sync = false ) {
 		this.#vector.forEach( ( _, i ) => this.#vector[ i ] = vector[ i ] || 0 );
-		this.onChange( this.commands.updateVector, this.vector );
+		this.onChange( this.commands.updateVector, { vector: this.vector } );
 
 		if ( sync ) {
 			this.output( this.commands.updateVector, { vector: this.vector } );

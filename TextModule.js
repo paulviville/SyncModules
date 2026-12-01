@@ -32,7 +32,7 @@ export default class TextModule extends ModuleCore {
 	updateText ( text, sync = false ) {
 		this.#text = text
 
-		this.onChange( this.commands.updateText, this.text );
+		this.onChange( this.commands.updateText, { text: this.text } );
 
 		if ( sync ) {
 			this.output( this.commands.updateText, { text: this.text } );

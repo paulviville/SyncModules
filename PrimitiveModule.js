@@ -52,7 +52,7 @@ export default class PrimitiveModule extends TransformModule {
 	updatePrimitive ( primitive, sync = false ) {
 		this.#primitive = primitive; /// TODO: TYPE CHECK?
 
-		this.onChange( this.commands.updatePrimitive, primitive );
+		this.onChange( this.commands.updatePrimitive, { primitive: this.primitive } );
 
 		if ( sync ) {
 			this.output( this.commands.updatePrimitive, { primitive: this.primitive } );
@@ -62,7 +62,7 @@ export default class PrimitiveModule extends TransformModule {
 	updateColor ( color, sync = false ) {
 		this.#color.forEach( ( _, i ) => this.#color[ i ] = color[ i ] || 0 );
 
-		this.onChange( this.commands.updateColor, this.color );
+		this.onChange( this.commands.updateColor, { color: this.color } );
 
 		if ( sync ) {
 			this.output( this.commands.updateColor, { color: this.color } );

@@ -38,7 +38,7 @@ export default class PointLightModule extends LightModule {
 	setDistance ( distance, sync = false ) {
 		this.#distance = distance;
 
-		this.onChange( this.commands.setDistance, this.distance );
+		this.onChange( this.commands.setDistance, { distance: this.distance } );
 
 		if ( sync ) {
 			this.output( this.commands.setDistance, { distance: this.distance } );
@@ -52,7 +52,7 @@ export default class PointLightModule extends LightModule {
 	setDecay ( decay, sync = false ) {
 		this.#decay = decay;
 
-		this.onChange( this.commands.setDecay, this.decay );
+		this.onChange( this.commands.setDecay, { decay: this.decay } );
 
 		if ( sync ) {
 			this.output( this.commands.setDecay, { decay: this.decay } );

@@ -51,7 +51,7 @@ export default class TransformModule extends ModuleCore {
 			this.#scale.forEach( ( _, i ) => this.#scale[ i ] = scale[ i ] ?? 1 );
 		}
 
-		this.onChange( this.commands.updateTransform, this.transform );
+		this.onChange( this.commands.updateTransform, { transform: this.transform } );
 
 		if ( sync ) {
 			this.output( this.commands.updateTransform, { transform: this.transform } );

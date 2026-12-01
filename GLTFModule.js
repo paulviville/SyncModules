@@ -67,7 +67,7 @@ export default class GLTFModule extends FileModule {
 			this.#nodesMap.set( parseInt( nodeId ), nodeUUID );
 		}
 
-		this.onChange( this.commands.setNodesMap, nodesMap );
+		this.onChange( this.commands.setNodesMap, { nodesMap } );
 
 		if ( sync ) {
 			this.output( this.commands.setNodesMap, { nodesMap: nodesMap } );
@@ -83,7 +83,7 @@ export default class GLTFModule extends FileModule {
 
 		const nodesData = this.#sceneGraph.nodesData( nodeUUIDs );
 
-		this.onChange( this.commands.setNodes, nodesData );
+		this.onChange( this.commands.setNodes, { nodes: nodesData } );
 
 		if ( sync ) {
 			this.output( this.commands.setNodes, { nodes: nodesData } );
@@ -99,7 +99,7 @@ export default class GLTFModule extends FileModule {
 
 		const nodesData = this.#sceneGraph.nodesData( nodeUUIDs );
 
-		this.onChange( this.commands.updateNodes, nodesData );
+		this.onChange( this.commands.updateNodes, { nodes: nodesData } );
 
 		if ( sync ) {
 			this.output( this.commands.updateNodes, { nodes: nodesData } );
@@ -109,7 +109,7 @@ export default class GLTFModule extends FileModule {
 	setLock ( lock, sync = false ) {
 		this.#lock = lock;
 
-		this.onChange( this.commands.lock, this.lock );
+		this.onChange( this.commands.lock, { lock: this.lock } );
 
 		if ( sync ) {
 			this.output( this.commands.lock, { lock: this.lock } );

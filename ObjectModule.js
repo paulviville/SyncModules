@@ -91,7 +91,7 @@ export default class ObjectModule extends TransformModule {
 			this.#children.add( child );
 		}
 
-		this.onChange( this.commands.addChildren, addedChildren );
+		this.onChange( this.commands.addChildren, { children: addedChildren } );
 
 		if ( sync ) {
 			this.output( this.commands.addChildren, { children: addedChildren } );
@@ -119,7 +119,7 @@ export default class ObjectModule extends TransformModule {
 			this.#children.delete( child );
 		}
 
-		this.onChange( this.commands.removeChildren, removedChildren );
+		this.onChange( this.commands.removeChildren, { children: removedChildren } );
 
 		if ( sync ) {
 			this.output( this.commands.removeChildren, { children: removedChildren } );
@@ -164,7 +164,7 @@ export default class ObjectModule extends TransformModule {
 	 */
 	#detachChild ( child ) {
 		if ( this.#children.delete( child ) ) {
-			this.onChange( this.commands.removeChildren, [ child ] );
+			this.onChange( this.commands.removeChildren, { children: [ child ] } );
 		}
 	}
 

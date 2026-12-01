@@ -58,7 +58,7 @@ export default class CameraModule extends TransformModule {
 		if ( near !== undefined ) this.#near = near;
 		if ( far !== undefined ) this.#far = far;
 
-		this.onChange( this.commands.updateCamera, this.camera );
+		this.onChange( this.commands.updateCamera, { camera: this.camera } );
 
 		if ( sync ) {
 			this.output( this.commands.updateCamera, { camera: this.camera } );

@@ -18,7 +18,7 @@ import uuid from "./uuid.js";
 /**
  * Called after a local change, synced or not. Used by views / GUIs.
  * @callback ChangeCallback
- * @param {*} data - change dependent
+ * @param {Object} data - same shape as the command data, ex: `{ value }` for updateValue
  * @param {string} change - name of the change ( commands value ), useful for commands.any
  */
 
@@ -246,7 +246,7 @@ export default class ModuleCore {
 	setLabel ( label, sync = false ) {
 		this.#label = label;
 
-		this.onChange( this.commands.setLabel, this.label );
+		this.onChange( this.commands.setLabel, { label: this.label } );
 
 		if ( sync ) {
 			this.output( this.commands.setLabel, { label: this.label } );

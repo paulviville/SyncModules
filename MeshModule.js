@@ -38,7 +38,7 @@ export default class MeshModule extends ObjectModule {
 	setData ( data, sync = false ) {
 		this.#data = data;
 
-		this.onChange( this.commands.setData, this.data );
+		this.onChange( this.commands.setData, { data: this.data } );
 
 		if ( sync ) {
 			this.output( this.commands.setData, { data: this.data } );

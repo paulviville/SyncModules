@@ -38,7 +38,7 @@ export default class LightModule extends ObjectModule {
 	setColor ( color, sync = false ) {
 		this.#color.forEach( ( _, i ) => this.#color[ i ] = color[ i ] || 0 );
 
-		this.onChange( this.commands.setColor, this.color );
+		this.onChange( this.commands.setColor, { color: this.color } );
 
 		if ( sync ) {
 			this.output( this.commands.setColor, { color: this.color } );
@@ -52,7 +52,7 @@ export default class LightModule extends ObjectModule {
 	setIntensity ( intensity, sync = false ) {
 		this.#intensity = intensity;
 
-		this.onChange( this.commands.setIntensity, this.intensity );
+		this.onChange( this.commands.setIntensity, { intensity: this.intensity } );
 
 		if ( sync ) {
 			this.output( this.commands.setIntensity, { intensity: this.intensity } );

@@ -38,7 +38,7 @@ export default class SpotLightModule extends PointLightModule {
 	setPenumbra ( penumbra, sync = false ) {
 		this.#penumbra = penumbra;
 
-		this.onChange( this.commands.setPenumbra, this.penumbra );
+		this.onChange( this.commands.setPenumbra, { penumbra: this.penumbra } );
 
 		if ( sync ) {
 			this.output( this.commands.setPenumbra, { penumbra: this.penumbra } );
@@ -52,7 +52,7 @@ export default class SpotLightModule extends PointLightModule {
 	setAngle ( angle, sync = false ) {
 		this.#angle = angle;
 
-		this.onChange( this.commands.setAngle, this.angle );
+		this.onChange( this.commands.setAngle, { angle: this.angle } );
 
 		if ( sync ) {
 			this.output( this.commands.setAngle, { angle: this.angle } );

@@ -40,7 +40,7 @@ export default class LineModule extends ModuleCore {
 			this.#end.forEach( ( _, i ) => this.#end[ i ] = end[ i ] || 0 );
 		}
 
-		this.onChange( this.commands.updateLine, this.line );
+		this.onChange( this.commands.updateLine, { line: this.line } );
 
 		if ( sync ) {
 			this.output( this.commands.updateLine, { line: this.line } );

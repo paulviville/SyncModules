@@ -26,7 +26,7 @@ export default class FileModule extends ModuleCore {
 		/// delete previous file?
 		this.#file = file;
 
-		this.onChange( this.commands.updateFile, this.file );
+		this.onChange( this.commands.updateFile, { file: this.file } );
 
 		if ( sync ) {
 			this.output( this.commands.updateFile, { file: this.file } );

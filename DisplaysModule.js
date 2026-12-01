@@ -68,7 +68,7 @@ export default class DisplaysModule extends TransformModule {
 
 		this.#displays.set( display.UUID, display );
 
-		this.onChange( this.commands.addDisplay, DisplaysModule.#copyDisplay( display ) );
+		this.onChange( this.commands.addDisplay, { display: DisplaysModule.#copyDisplay( display ) } );
 
 		if( sync ) {
 			this.output( this.commands.addDisplay, { display: DisplaysModule.#copyDisplay( display ) } );
@@ -93,7 +93,7 @@ export default class DisplaysModule extends TransformModule {
 		if ( projection )
 			display.matrices.projection = [ ...projection ];
 
-		this.onChange( this.commands.setMatrices, matrices );
+		this.onChange( this.commands.setMatrices, { matrices } );
 
 		if( sync ) {
 			this.output( this.commands.setMatrices, { matrices } );

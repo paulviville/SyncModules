@@ -16,7 +16,7 @@ network.onPayload = ( payload ) => registry.getModule( payload.moduleUUID )?.inp
 Import `index.js` once: it registers every module type. `ModulesRegistry` can only create types that were imported somewhere.
 
 ## How it works
-- **Changes**: every change is a method `( value, sync = false )`. It updates the state, calls the change callbacks (`onChange`), and sends the command if `sync` is true.
+- **Changes**: every change is a method `( value, sync = false )`. It updates the state, calls the change callbacks (`onChange`) with the same data as the command ( `{ transform }`, `{ value }`, ... ), and sends the command if `sync` is true.
 - **Received commands**: `input( payload )` calls the same method with `sync = false`, so a remote change is never sent back. A handler that throws is reported with `console.error` and does not throw further.
 - **Payload**: `{ moduleUUID, timestamp, command, data }`. Command strings and data shapes are the wire format: never rename them, because deployed peers depend on them.
 - **State**: `getState( )` / `setState( state )` carry the full state, and `outputState( )` makes a `SET_STATE` payload for late joiners. `setState` only applies the fields that are present, because older peers send partial states.
@@ -24,7 +24,7 @@ Import `index.js` once: it registers every module type. `ModulesRegistry` can on
 
 ## Listening to changes
 ```js
-const unsubscribe = module.setOnChange( module.commands.updateTransform, ( transform ) => { ... } );
+const unsubscribe = module.setOnChange( module.commands.updateTransform, ( { transform } ) => { ... } );
 module.setOnChange( module.commands.any, ( data, change ) => { ... } ); /// every change
 unsubscribe( );                                   /// removes this subscription only, safe to call twice
 module.removeOnChange( change, callback );        /// same, by reference

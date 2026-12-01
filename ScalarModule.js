@@ -31,7 +31,7 @@ export default class ScalarModule extends ModuleCore {
 	 */
 	updateValue ( value, sync = false ) {
 		this.#value = value;
-		this.onChange( this.commands.updateValue, value );
+		this.onChange( this.commands.updateValue, { value: this.value } );
 
 		if ( sync ) {
 			this.output( this.commands.updateValue, { value } );
