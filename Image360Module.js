@@ -1,29 +1,21 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ImageModule from "./ImageModule.js";
 
-
+/**
+ * 360° image ( equirectangular ), same data as ImageModule, its own type for views.
+ */
 export default class Image360Module extends ImageModule {
 	static type = "Image360Module";
 	static commands = {
 		...super.commands,
 	};
 
-	#image; /// file
-
-	constructor ( UUID ) {
-		console.log( `Image360Module - constructor` );
-
-		super( UUID );
-	}
-
-	getState ( ) {
-		return {
-			...super.getState( ),
-		};
-	}
-
-	setState ( state ) {
-		super.setState( state );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 	}
 }
 

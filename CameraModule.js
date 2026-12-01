@@ -2,7 +2,17 @@ import ModuleTypes from "./Core/ModuleTypes.js";
 
 import TransformModule from "./TransformModule.js";
 
+/**
+ * @typedef {Object} Camera
+ * @property {number} fov - degrees
+ * @property {number} aspect
+ * @property {number} near
+ * @property {number} far
+ */
 
+/**
+ * Perspective camera with a transform.
+ */
 export default class CameraModule extends TransformModule {
 	static type = "CameraModule";
 	static commands = {
@@ -13,18 +23,21 @@ export default class CameraModule extends TransformModule {
 	#fov = 50;
 	#aspect = 4/3;
 	#near = 0.1;
-	#far = 1;
+	#far = 1; /// TODO: confirm, three.js default is 2000
 
-	constructor ( UUID ) {
-		console.log( `CameraModule - constructor` );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
-		super( UUID );
-
-		this.setOnCommand( this.commands.updateCamera, 
+		this.setOnCommand( this.commands.updateCamera,
 			( { camera } ) => this.updateCamera( camera )
 		);
 	}
 
+	/** @returns {Camera} copy */
 	get camera ( ) {
 		return {
 			fov: this.#fov,
@@ -34,14 +47,16 @@ export default class CameraModule extends TransformModule {
 		}
 	}
 
+	/**
+	 * @param {Partial<Camera>} camera - missing fields are unchanged
+	 * @param {boolean} [sync]
+	 */
 	updateCamera ( camera, sync = false ) {
-		// console.log( `CameraModule - updateCamera` );
-
 		const { fov, aspect, near, far } = camera;
-		if ( fov ) this.#fov = fov;
-		if ( aspect ) this.#aspect = aspect;
-		if ( near ) this.#near = near;
-		if ( far ) this.#far = far;
+		if ( fov !== undefined ) this.#fov = fov;
+		if ( aspect !== undefined ) this.#aspect = aspect;
+		if ( near !== undefined ) this.#near = near;
+		if ( far !== undefined ) this.#far = far;
 
 		this.onChange( this.commands.updateCamera, this.camera );
 
@@ -50,6 +65,7 @@ export default class CameraModule extends TransformModule {
 		}
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
 		return {
 			...super.getState( ),
@@ -57,9 +73,12 @@ export default class CameraModule extends TransformModule {
 		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
 		super.setState( state );
-		this.updateCamera( state.camera );
+		if ( state.camera !== undefined ) {
+			this.updateCamera( state.camera );
+		}
 	}
 }
 

@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Segment from origin to end.
+ */
 export default class LineModule extends ModuleCore {
 	static type = "LineModule";
 	static commands = {
@@ -12,19 +15,23 @@ export default class LineModule extends ModuleCore {
 	#origin = [ 0, 0, 0 ]; /// vec3
 	#end = [ 0, 0, 0 ]; /// vec3
 
-	constructor ( UUID ) {
-		console.log( `LineModule - constructor` );
-
-		super( UUID );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.setOnCommand( this.commands.updateLine,
 			( { line } ) => this.updateLine( line )
 		);
 	}
 
+	/**
+	 * @param {{ origin?: number[], end?: number[] }} line - missing fields are unchanged
+	 * @param {boolean} [sync]
+	 */
 	updateLine ( line, sync = false ) {
-		// console.log( `LineModule - updateLine` );
-
 		const { origin, end } = line;
 		if ( origin ) {
 			this.#origin.forEach( ( _, i ) => this.#origin[ i ] = origin[ i ] || 0 );
@@ -40,6 +47,7 @@ export default class LineModule extends ModuleCore {
 		}
 	}
 
+	/** @returns {{ origin: number[], end: number[] }} copy */
 	get line ( ) {
 		return {
 			origin: [ ...this.#origin ],
@@ -47,12 +55,20 @@ export default class LineModule extends ModuleCore {
 		}
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
-		return { line: this.line };
+		return {
+			...super.getState( ),
+			line: this.line,
+		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
-		this.updateLine( state.line );
+		super.setState( state );
+		if ( state.line !== undefined ) {
+			this.updateLine( state.line );
+		}
 	}
 }
 

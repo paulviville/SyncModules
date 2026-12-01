@@ -7,10 +7,8 @@ export default class BezierPatchModule extends PointsModule {
 		...super.commands,
 	};
 
-	constructor ( UUID ) {
-		console.log( `BezierPatchModule - constructor` );
-
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.addPoints( [
 			{ UUID: 0, position: [ -1.5, -1.5, 0 ] },

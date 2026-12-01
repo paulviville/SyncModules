@@ -1,7 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import TransformModule from "./TransformModule.js";
 
-
+/**
+ * Image ( data URL or URL ) placed with a transform.
+ */
 export default class ImageModule extends TransformModule {
 	static type = "ImageModule";
 	static commands = {
@@ -11,23 +13,28 @@ export default class ImageModule extends TransformModule {
 
 	#image; /// file
 
-	constructor ( UUID ) {
-		console.log( `ImageModule - constructor` );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
-		super( UUID );
-
-		this.setOnCommand( this.commands.setImage, 
+		this.setOnCommand( this.commands.setImage,
 			( { image } ) => this.setImage( image )
 		);
 	}
 
+	/** @returns {string|undefined} */
 	get image ( ) {
 		return this.#image;
 	}
 
+	/**
+	 * @param {string} image
+	 * @param {boolean} [sync]
+	 */
 	setImage ( image, sync = false ) {
-		// console.log( `ImageModule - setImage` );
-
 		this.#image = image;
 
 		this.onChange( this.commands.setImage, { image: this.image } );
@@ -37,6 +44,7 @@ export default class ImageModule extends TransformModule {
 		}
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
 		return {
 			...super.getState( ),
@@ -44,9 +52,12 @@ export default class ImageModule extends TransformModule {
 		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
 		super.setState( state );
-		this.setImage( state.image );
+		if ( state.image !== undefined ) {
+			this.setImage( state.image );
+		}
 	}
 }
 

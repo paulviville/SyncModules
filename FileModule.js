@@ -11,10 +11,8 @@ export default class FileModule extends ModuleCore {
 	#file = undefined; 
 	// { name, type, data }
 
-	constructor ( UUID ) {
-		console.log( `FileModule - constructor` );
-
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 		this.setOnCommand( this.commands.updateFile,
 			( { file } ) => this.updateFile( file )
 		);
@@ -38,11 +36,17 @@ export default class FileModule extends ModuleCore {
 	}
 
 	getState ( ) {
-		return { file: this.file };
+		return {
+			...super.getState( ),
+			file: this.file,
+		};
 	}
 
 	setState ( state ) {
-		this.updateFile( state.file );
+		super.setState( state );
+		if ( state.file !== undefined ) {
+			this.updateFile( state.file );
+		}
 	}
 }
 

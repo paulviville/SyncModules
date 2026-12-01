@@ -7,10 +7,8 @@ export default class BezierCurveModule extends PointsModule {
 		...super.commands,
 	};
 
-	constructor ( UUID ) {
-		console.log( `BezierCurveModule - constructor` );
-
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 	}
 }
 

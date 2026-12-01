@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import LightModule from "./LightModule.js";
 
+/**
+ * Omnidirectional light at the module position.
+ */
 export default class PointLightModule extends LightModule {
 	static type = "PointLightModule";
 	static commands = {
@@ -12,18 +15,26 @@ export default class PointLightModule extends LightModule {
 	#distance = 0;
 	#decay = 2;
 
-	constructor ( UUID ) {
-		super( UUID );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
-		this.setOnCommand( this.commands.setDistance, 
+		this.setOnCommand( this.commands.setDistance,
 			( { distance } ) => this.setDistance( distance )
 		);
 
-		this.setOnCommand( this.commands.setDecay, 
+		this.setOnCommand( this.commands.setDecay,
 			( { decay } ) => this.setDecay( decay )
 		);
 	}
 
+	/**
+	 * @param {number} distance - 0: no limit
+	 * @param {boolean} [sync]
+	 */
 	setDistance ( distance, sync = false ) {
 		this.#distance = distance;
 
@@ -34,6 +45,10 @@ export default class PointLightModule extends LightModule {
 		}
 	}
 
+	/**
+	 * @param {number} decay
+	 * @param {boolean} [sync]
+	 */
 	setDecay ( decay, sync = false ) {
 		this.#decay = decay;
 
@@ -44,14 +59,17 @@ export default class PointLightModule extends LightModule {
 		}
 	}
 
+	/** @returns {number} */
 	get distance ( ) {
 		return this.#distance;
 	}
 
+	/** @returns {number} */
 	get decay ( ) {
 		return this.#decay;
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
 		return {
 			...super.getState( ),
@@ -60,10 +78,15 @@ export default class PointLightModule extends LightModule {
 		}
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
 		super.setState( state );
-		this.setDistance( state.distance );
-		this.setDecay( state.decay );
+		if ( state.distance !== undefined ) {
+			this.setDistance( state.distance );
+		}
+		if ( state.decay !== undefined ) {
+			this.setDecay( state.decay );
+		}
 	}
 }
 

@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Single number value.
+ */
 export default class ScalarModule extends ModuleCore {
 	static type = "ScalarModule";
 	static commands = {
@@ -10,37 +13,50 @@ export default class ScalarModule extends ModuleCore {
 
 	#value = 0;
 
-	constructor ( UUID ) {
-		console.log( `ScalarModule - constructor` );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
-		super( UUID );
-		
-		this.setOnCommand( this.commands.updateValue, 
+		this.setOnCommand( this.commands.updateValue,
 			( { value } ) => this.updateValue( value )
 		);
 	}
 
+	/**
+	 * @param {number} value
+	 * @param {boolean} [sync]
+	 */
 	updateValue ( value, sync = false ) {
-		// console.log( `ScalarModule - updateValue` );
-
 		this.#value = value;
 		this.onChange( this.commands.updateValue, value );
 
 		if ( sync ) {
 			this.output( this.commands.updateValue, { value } );
 		}
-	} 
+	}
 
+	/** @returns {number} */
 	get value ( ) {
 		return this.#value;
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
-		return { value: this.#value };
+		return {
+			...super.getState( ),
+			value: this.#value,
+		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
-		this.updateValue( state.value );
+		super.setState( state );
+		if ( state.value !== undefined ) {
+			this.updateValue( state.value );
+		}
 	}
 }
 

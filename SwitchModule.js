@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Boolean value.
+ */
 export default class SwitchModule extends ModuleCore {
 	static type = "SwitchModule";
 	static commands = {
@@ -10,22 +13,29 @@ export default class SwitchModule extends ModuleCore {
 
 	#value = false;
 
-	constructor ( UUID ) {
-		console.log( `SwitchModule - constructor` );
-		super( UUID );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.setOnCommand( this.commands.toggle,
-			( ) => this.toggle( )
+			( { value } ) => this.toggle( value )
 		);
 	}
 
+	/** @returns {boolean} */
 	get value ( ) {
 		return this.#value;
 	}
 
+	/**
+	 * Sets the value ( despite the name, the value is explicit ).
+	 * @param {boolean} value
+	 * @param {boolean} [sync]
+	 */
 	toggle ( value, sync = false ) {
-		console.log( `SwitchModule - toggle` );
-
 		this.#value = value;
 		this.onChange( this.commands.toggle, { value } );
 
@@ -34,12 +44,20 @@ export default class SwitchModule extends ModuleCore {
 		}
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
-		return { value: this.#value };
+		return {
+			...super.getState( ),
+			value: this.#value,
+		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
-		this.toggle( state.value );
+		super.setState( state );
+		if ( state.value !== undefined ) {
+			this.toggle( state.value );
+		}
 	}
 }
 

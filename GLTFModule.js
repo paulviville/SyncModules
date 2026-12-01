@@ -22,10 +22,8 @@ export default class GLTFModule extends FileModule {
 	#nodesMap = new Map( );
 	#lock = false; 
 
-	constructor ( UUID ) {
-		console.log( `GLTFModule - constructor ${ UUID }` );
-		
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.setOnCommand( this.commands.setNodes,
 			( { nodes } ) => this.setNodes( nodes )
@@ -38,6 +36,10 @@ export default class GLTFModule extends FileModule {
 		this.setOnCommand( this.commands.setNodesMap,
 			( { nodesMap } ) => this.setNodesMap( nodesMap )
 		);
+
+		this.setOnCommand( this.commands.lock,
+			( { lock } ) => this.setLock( lock )
+		);
 	}
 
 	get nodeUUIDs ( ) {
@@ -49,7 +51,6 @@ export default class GLTFModule extends FileModule {
 		for ( const [ nodeId, nodeUUID ] of this.#nodesMap ) {
 			nodesMapData.push( { nodeId, nodeUUID } );
 		}
-		console.log(nodesMapData)
 		return nodesMapData;
 	}
 
@@ -58,7 +59,6 @@ export default class GLTFModule extends FileModule {
 	}
 
 	setNodesMap ( nodesMap, sync = false ) {
-		console.log( `GLTFModule - setNodesMap` );
 		// console.log( nodesMap )
 
 		for ( const { nodeId, nodeUUID } of nodesMap ) {
@@ -123,7 +123,6 @@ export default class GLTFModule extends FileModule {
 	}
 
 	getState ( ) {
-		console.log(this.#sceneGraph.nodes )
 		return { 
 			...super.getState( ),
 			nodesMap: this.nodesMap,
@@ -134,9 +133,15 @@ export default class GLTFModule extends FileModule {
 
 	setState ( state ) {
 		super.setState( state );
-        this.setNodesMap( state.nodesMap, false );
-        this.setNodes( state.nodes, false );
-        this.setLock( state.lock, false );
+		if ( state.nodesMap !== undefined ) {
+			this.setNodesMap( state.nodesMap, false );
+		}
+		if ( state.nodes !== undefined ) {
+			this.setNodes( state.nodes, false );
+		}
+		if ( state.lock !== undefined ) {
+			this.setLock( state.lock, false );
+		}
 	}
 }
 

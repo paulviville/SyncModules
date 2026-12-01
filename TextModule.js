@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Single string.
+ */
 export default class TextModule extends ModuleCore {
 	static type = "TextModule";
 	static commands = {
@@ -10,19 +13,23 @@ export default class TextModule extends ModuleCore {
 
 	#text = "";
 
-	constructor ( UUID ) {
-		console.log( `TextModule - constructor` );
-
-		super( UUID );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.setOnCommand( this.commands.updateText,
 			( { text } ) => this.updateText( text )
 		);
 	}
 
+	/**
+	 * @param {string} text
+	 * @param {boolean} [sync]
+	 */
 	updateText ( text, sync = false ) {
-		// console.log( `TextModule - updateText` );
-
 		this.#text = text
 
 		this.onChange( this.commands.updateText, this.text );
@@ -32,16 +39,25 @@ export default class TextModule extends ModuleCore {
 		}
 	}
 
+	/** @returns {string} */
 	get text ( ) {
 		return this.#text;
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
-		return { text: this.text };
+		return {
+			...super.getState( ),
+			text: this.text,
+		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
-		this.updateText( state.text );
+		super.setState( state );
+		if ( state.text !== undefined ) {
+			this.updateText( state.text );
+		}
 	}
 }
 

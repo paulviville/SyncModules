@@ -14,10 +14,8 @@ export default class SkeletonModule extends ModuleCore {
 	#children = new Map( );
 	#transforms = new Map( );
 
-	constructor ( UUID ) {
-		console.log( `SkeletonModule - constructor` );
-
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 		this.setOnCommand( this.commands.setBones,
 			( { bones } ) => this.setBones( bones )
 		);
@@ -145,8 +143,12 @@ export default class SkeletonModule extends ModuleCore {
 
 	setState ( state ) {
 		super.setState( state );
-		this.setBones( state.bones );
-		this.setTransforms( state.boneTransforms );
+		if ( state.bones !== undefined ) {
+			this.setBones( state.bones );
+		}
+		if ( state.boneTransforms !== undefined ) {
+			this.setTransforms( state.boneTransforms );
+		}
 	}
 }
 

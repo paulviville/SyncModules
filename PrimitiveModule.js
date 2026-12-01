@@ -21,10 +21,8 @@ export default class PrimitiveModule extends TransformModule {
 	#primitive = this.#primitiveTypes.Sphere;
 	#color = [ 1, 1, 1, 1 ];
 
-	constructor ( UUID ) {
-		console.log( `PrimitiveModule - constructor` );
-
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.setOnCommand( this.commands.updatePrimitive,
 			( { primitive } ) => this.updatePrimitive( primitive )
@@ -79,8 +77,12 @@ export default class PrimitiveModule extends TransformModule {
 
 	setState ( state ) {
 		super.setState( state );
-		this.updatePrimitive( state.primitive );
-		this.updateColor( state.color );
+		if ( state.primitive !== undefined ) {
+			this.updatePrimitive( state.primitive );
+		}
+		if ( state.color !== undefined ) {
+			this.updateColor( state.color );
+		}
 	}
 }
 

@@ -14,8 +14,8 @@ export default class PointsModule extends ModuleCore {
 	#points = new Map( ); /// UUID -> [ x, y, z ]
 	/*	point = { UUID : uuid, position: [x, y, z] } */
 
-	constructor ( UUID ) {
-		super( UUID );
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
 		this.setOnCommand( this.commands.addPoints, 
 			( { points } ) => this.addPoints( points )
@@ -107,13 +107,17 @@ export default class PointsModule extends ModuleCore {
 
 	getState ( ) {
 		const state = {
+			...super.getState( ),
 			points: this.points
 		}
 		return state;
 	}
 
 	setState ( state ) {
-		this.addPoints( state.points );
+		super.setState( state );
+		if ( state.points !== undefined ) {
+			this.addPoints( state.points );
+		}
 	}
 }
 

@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import LightModule from "./LightModule.js";
 
+/**
+ * Parallel light from the module position toward target.
+ */
 export default class DirectionalLightModule extends LightModule {
 	static type = "DirectionalLightModule";
 	static commands = {
@@ -10,14 +13,22 @@ export default class DirectionalLightModule extends LightModule {
 
 	#target = [ 0, 0, 0 ];
 
-	constructor ( UUID ) {
-		super( UUID );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
-		this.setOnCommand( this.commands.setTarget, 
+		this.setOnCommand( this.commands.setTarget,
 			( { target } ) => this.setTarget( target )
 		);
 	}
 
+	/**
+	 * @param {number[]} target - vec3
+	 * @param {boolean} [sync]
+	 */
 	setTarget ( target, sync = false ) {
 		this.#target.forEach( ( _, i ) => this.#target[ i ] = target[ i ] || 0 );
 		this.onChange( this.commands.setTarget, this.target );
@@ -27,10 +38,12 @@ export default class DirectionalLightModule extends LightModule {
 		}
 	}
 
+	/** @returns {number[]} copy */
 	get target ( ) {
 		return [ ...this.#target ];
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
 		return {
 			...super.getState( ),
@@ -38,9 +51,12 @@ export default class DirectionalLightModule extends LightModule {
 		}
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
 		super.setState( state );
-		this.setTarget( state.target );
+		if ( state.target !== undefined ) {
+			this.setTarget( state.target );
+		}
 	}
 }
 

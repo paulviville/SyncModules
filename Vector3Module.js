@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Three numbers, missing components are 0.
+ */
 export default class Vector3Module extends ModuleCore {
 	static type = "Vector3Module";
 	static commands = {
@@ -9,15 +12,23 @@ export default class Vector3Module extends ModuleCore {
 	};
 
 	#vector = [0, 0, 0];
-	
-	constructor ( UUID ) {
-		super( UUID );
-		
-		this.setOnCommand( this.commands.updateVector, 
+
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
+
+		this.setOnCommand( this.commands.updateVector,
 			( { vector } ) => this.updateVector( vector )
 		);
 	}
 
+	/**
+	 * @param {number[]} vector - [ x, y, z ]
+	 * @param {boolean} [sync]
+	 */
 	updateVector ( vector, sync = false ) {
 		this.#vector.forEach( ( _, i ) => this.#vector[ i ] = vector[ i ] || 0 );
 		this.onChange( this.commands.updateVector, this.vector );
@@ -27,16 +38,25 @@ export default class Vector3Module extends ModuleCore {
 		}
 	}
 
+	/** @returns {number[]} copy */
 	get vector ( ) {
 		return [ ...this.#vector ];
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
-		return { vector: this.vector };
+		return {
+			...super.getState( ),
+			vector: this.vector,
+		};
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
-		this.updateVector( state.vector );
+		super.setState( state );
+		if ( state.vector !== undefined ) {
+			this.updateVector( state.vector );
+		}
 	}
 }
 

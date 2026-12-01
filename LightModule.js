@@ -1,6 +1,9 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ObjectModule from "./ObjectModule.js";
 
+/**
+ * Abstract light: color and intensity. Not registered, use a concrete light type.
+ */
 export default class LightModule extends ObjectModule {
 	static type = "LightModule";
 	static commands = {
@@ -12,19 +15,26 @@ export default class LightModule extends ObjectModule {
 	#color = [ 1, 1, 1 ];
 	#intensity = 1;
 
-	constructor ( UUID ) {
-		console.log( "LightModule - constructor" );
-		super( UUID );
+	/**
+	 * @param {string} [UUID]
+	 * @param {string} [label]
+	 */
+	constructor ( UUID, label ) {
+		super( UUID, label );
 
-		this.setOnCommand( this.commands.setColor, 
+		this.setOnCommand( this.commands.setColor,
 			( { color } ) => this.setColor( color )
 		);
 
-		this.setOnCommand( this.commands.setIntensity, 
+		this.setOnCommand( this.commands.setIntensity,
 			( { intensity } ) => this.setIntensity( intensity )
 		);
 	}
 
+	/**
+	 * @param {number[]} color - rgb, 0 to 1
+	 * @param {boolean} [sync]
+	 */
 	setColor ( color, sync = false ) {
 		this.#color.forEach( ( _, i ) => this.#color[ i ] = color[ i ] || 0 );
 
@@ -35,6 +45,10 @@ export default class LightModule extends ObjectModule {
 		}
 	}
 
+	/**
+	 * @param {number} intensity
+	 * @param {boolean} [sync]
+	 */
 	setIntensity ( intensity, sync = false ) {
 		this.#intensity = intensity;
 
@@ -45,14 +59,17 @@ export default class LightModule extends ObjectModule {
 		}
 	}
 
+	/** @returns {number[]} copy */
 	get color ( ) {
 		return [ ...this.#color ];
 	}
 
+	/** @returns {number} */
 	get intensity ( ) {
 		return this.#intensity;
 	}
 
+	/** @returns {Object} */
 	getState ( ) {
 		return {
 			...super.getState( ),
@@ -61,10 +78,15 @@ export default class LightModule extends ObjectModule {
 		}
 	}
 
+	/** @param {Object} state */
 	setState ( state ) {
 		super.setState( state );
-		this.setColor( state.color );
-		this.setIntensity( state.intensity );
+		if ( state.color !== undefined ) {
+			this.setColor( state.color );
+		}
+		if ( state.intensity !== undefined ) {
+			this.setIntensity( state.intensity );
+		}
 	}
 }
 
