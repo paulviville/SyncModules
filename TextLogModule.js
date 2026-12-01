@@ -1,5 +1,6 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
+import uuid from "./Core/uuid.js";
 
 /**
  * @typedef {Object} TextLog
@@ -21,7 +22,7 @@ export default class TextLogModule extends ModuleCore {
 		clear: "CLEAR",
 	}
 
-	#id = crypto.randomUUID( ); /// Individual ID, not synchronized
+	#id = uuid( ); /// Individual ID, not synchronized
 	#textLogs = new Map( ); /// textUUID -> TextLog
 	#textList = [ ]; /// ordered list of textUUIDs
 
@@ -66,7 +67,7 @@ export default class TextLogModule extends ModuleCore {
 	 */
 	addText ( text, sync = false ) {
 		const textLog = {
-			UUID: crypto.randomUUID( ),
+			UUID: uuid( ),
 			text: text,
 			id: this.#id,
 		};

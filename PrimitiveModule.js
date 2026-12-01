@@ -50,8 +50,6 @@ export default class PrimitiveModule extends TransformModule {
 	}
 
 	updatePrimitive ( primitive, sync = false ) {
-		// console.log( `PrimitiveModule - updatePrimitive` );
-
 		this.#primitive = primitive; /// TODO: TYPE CHECK?
 
 		this.onChange( this.commands.updatePrimitive, primitive );

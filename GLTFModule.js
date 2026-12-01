@@ -63,8 +63,6 @@ export default class GLTFModule extends FileModule {
 	}
 
 	setNodesMap ( nodesMap, sync = false ) {
-		// console.log( nodesMap )
-
 		for ( const { nodeId, nodeUUID } of nodesMap ) {
 			this.#nodesMap.set( parseInt( nodeId ), nodeUUID );
 		}
@@ -167,7 +165,6 @@ export class SceneGraph {
 	}
 
 	addNode ( node ) {
-        // console.log(node)
 		const { UUID, parent, children, transform } = node;
 		this.#nodes.add( UUID );
 		

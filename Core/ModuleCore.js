@@ -1,3 +1,5 @@
+import uuid from "./uuid.js";
+
 /**
  * Message exchanged between peers for one module.
  * @typedef {Object} Payload
@@ -59,7 +61,7 @@ export default class ModuleCore {
 	 * @param {string} [UUID] - random if omitted
 	 * @param {string} [label] - type if omitted
 	 */
-	constructor ( UUID = crypto.randomUUID( ), label ) {
+	constructor ( UUID = uuid( ), label ) {
 		this.#UUID = UUID;
 
 		this.#label = label ?? this.type;

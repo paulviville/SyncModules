@@ -8,6 +8,7 @@
 export { default as ModuleCore } from "./Core/ModuleCore.js";
 export { default as ModuleTypes } from "./Core/ModuleTypes.js";
 export { default as ModulesRegistry, default } from "./Core/ModulesRegistry.js";
+export { default as uuid } from "./Core/uuid.js";
 
 /// Abstract, not registered
 export { default as LightModule } from "./LightModule.js";

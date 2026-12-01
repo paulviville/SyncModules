@@ -77,8 +77,6 @@ export default class SkeletonModule extends ModuleCore {
 	///		{ UUID, parent },
 	/// ]
 	setBones ( bones, sync = false ) {
-		// console.log( `SkeletonModule - setBones` );
-
 		for ( const { UUID, parent } of bones ) {
 			this.#bones.add( UUID );
 			this.#parents.set( UUID, parent );
@@ -110,8 +108,6 @@ export default class SkeletonModule extends ModuleCore {
 	/// 	scale: [ x, y, z ],
 	///}
 	setTransforms ( boneTransforms, sync = false ) {
-		// console.log( `SkeletonModule - setTransforms` );
-
 		const updatedUUIDs = [ ];
 
 		for ( const { UUID, transform } of boneTransforms ) {
