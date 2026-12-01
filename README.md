@@ -15,6 +15,8 @@ network.onPayload = ( payload ) => registry.getModule( payload.moduleUUID )?.inp
 
 Import `index.js` once: it registers every module type. `ModulesRegistry` can only create types that were imported somewhere.
 
+Architecture, life cycle of a module and how to add one: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## How it works
 - **Changes**: every change is a method `( value, sync = false )`. It updates the state, calls the change callbacks (`onChange`) with the same data as the command ( `{ transform }`, `{ value }`, ... ), and sends the command if `sync` is true.
 - **Received commands**: `input( payload )` calls the same method with `sync = false`, so a remote change is never sent back. A handler that throws is reported with `console.error` and does not throw further.
