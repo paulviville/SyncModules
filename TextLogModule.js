@@ -21,7 +21,7 @@ export default class TextLogModule extends ModuleCore {
 		clear: "CLEAR",
 	}
 
-	#id = crypto.randomUUID(); /// Individual ID, not synchronized
+	#id = crypto.randomUUID( ); /// Individual ID, not synchronized
 	#textLogs = new Map( ); /// textUUID -> TextLog
 	#textList = [ ]; /// ordered list of textUUIDs
 
@@ -64,15 +64,20 @@ export default class TextLogModule extends ModuleCore {
 	 * @param {string} text
 	 * @param {boolean} [sync]
 	 */
-	addText( text, sync = false ) {
+	addText ( text, sync = false ) {
 		const textLog = {
-			UUID: crypto.randomUUID(),
+			UUID: crypto.randomUUID( ),
 			text: text,
 			id: this.#id,
 		};
 		this.#addText( textLog, sync );
 	}
 
+	/**
+	 * Adds or replaces an entry, keeping its author. Also used for received entries.
+	 * @param {TextLog} textLog
+	 * @param {boolean} [sync]
+	 */
 	#addText ( textLog, sync = false ) {
 		const { UUID, text, id } = textLog;
 

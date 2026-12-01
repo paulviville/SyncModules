@@ -1,6 +1,6 @@
 /**
- * @typedef {Object} Payload
  * Message exchanged between peers for one module.
+ * @typedef {Object} Payload
  * @property {string} moduleUUID - target module
  * @property {number} timestamp - ms, sender clock
  * @property {string} command - one of the module commands values
@@ -8,14 +8,14 @@
  */
 
 /**
- * @callback CommandCallback
  * Called when a command is received ( input ).
+ * @callback CommandCallback
  * @param {Object} data - command data
  */
 
 /**
- * @callback ChangeCallback
  * Called after a local change, synced or not. Used by views / GUIs.
+ * @callback ChangeCallback
  * @param {*} data - change dependent
  * @param {string} change - name of the change ( commands value ), useful for commands.any
  */
@@ -289,6 +289,12 @@ export default class ModuleCore {
 		this.#changeCallbacks.clear( );
 	}
 
+	/**
+	 * @param {Map<string, Function[]>} callbacksMap
+	 * @param {string} key - command or change
+	 * @param {Function} callback
+	 * @returns {( ) => void} unsubscribe
+	 */
 	#subscribe ( callbacksMap, key, callback ) {
 		if ( !callbacksMap.has( key ) ) {
 			callbacksMap.set( key, [ ] );
@@ -304,6 +310,13 @@ export default class ModuleCore {
 		};
 	}
 
+	/**
+	 * Removes the first subscription of callback, and the key once empty.
+	 * @param {Map<string, Function[]>} callbacksMap
+	 * @param {string} key - command or change
+	 * @param {Function} callback
+	 * @returns {boolean} true if a subscription was removed
+	 */
 	#unsubscribe ( callbacksMap, key, callback ) {
 		const callbacks = callbacksMap.get( key );
 		const index = callbacks?.indexOf( callback ) ?? -1;

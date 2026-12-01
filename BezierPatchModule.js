@@ -1,6 +1,10 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import PointsModule from "./PointsModule.js";
 
+/**
+ * Control points of a Bezier patch, created as a flat grid.
+ * Legacy, kept for compatibility.
+ */
 export default class BezierPatchModule extends PointsModule {
 	static type = "BezierPatchModule";
 	static commands = {

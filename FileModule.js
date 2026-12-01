@@ -1,6 +1,10 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * File `{ name, type, data }`, sent as a whole.
+ * Legacy, kept for compatibility.
+ */
 export default class FileModule extends ModuleCore {
 	static type = "FileModule";
 	static commands = {

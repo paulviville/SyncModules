@@ -1,6 +1,10 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import TransformModule from "./TransformModule.js";
 
+/**
+ * Basic shape with a color and a transform. OPrimitiveModule is the scene graph version.
+ * Legacy, kept for compatibility.
+ */
 export default class PrimitiveModule extends TransformModule {
 	static type = "PrimitiveModule";
 	static commands = {

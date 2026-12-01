@@ -124,6 +124,10 @@ export default class DisplaysModule extends TransformModule {
 		}
 	}
 
+	/**
+	 * @param {Display} display
+	 * @returns {Display} deep copy, matrices only when present
+	 */
 	static #copyDisplay ( display ) {
 		const copy = {
 			label: display.label,

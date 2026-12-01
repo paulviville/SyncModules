@@ -1,6 +1,10 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Bone hierarchy and bone transforms.
+ * Legacy, kept for compatibility.
+ */
 export default class SkeletonModule extends ModuleCore {
 	static type = "SkeletonModule";
 	static commands = {

@@ -131,7 +131,7 @@ export default class ModulesRegistry extends ModuleCore {
 		return this.#modules;
 	}
 
-	/** @returns {string[]} */
+	/** @returns {string[]} UUIDs of every module, the registry included */
 	get modulesList ( ) {
 		return [ ...this.#modules.keys( ) ];
 	}

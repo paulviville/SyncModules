@@ -3,6 +3,10 @@ import FileModule from "./FileModule.js";
 
 const ROOT_UUID = "00000000-0000-0000-0000-000000000000";
 
+/**
+ * glTF file with synchronized node transforms and a lock.
+ * Legacy, kept for compatibility.
+ */
 export default class GLTFModule extends FileModule {
 	static rootUUID =  "00000000-0000-0000-0000-000000000000";
 
@@ -145,6 +149,10 @@ export default class GLTFModule extends FileModule {
 	}
 }
 
+/**
+ * Node hierarchy, transforms and lock flags of a GLTFModule, not synchronized by itself.
+ * Legacy, kept for compatibility.
+ */
 export class SceneGraph {
 
 	#nodes = new Set( );

@@ -1,6 +1,10 @@
 import ModuleTypes from "./Core/ModuleTypes.js";
 import ModuleCore from "./Core/ModuleCore.js";
 
+/**
+ * Points by UUID with their positions.
+ * Legacy, kept for compatibility.
+ */
 export default class PointsModule extends ModuleCore {
 	static type = "PointsModule";
 	static commands = {
