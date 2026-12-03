@@ -2,7 +2,8 @@ import ModuleTypes from "./Core/ModuleTypes.js";
 import LightModule from "./LightModule.js";
 
 /**
- * Parallel light from the module position toward target.
+ * Parallel light from the module position toward target, given in the module space
+ * ( it turns with the module ). [ 0, 0, 0 ], the default, shines along the local -Y axis ( down ).
  */
 export default class DirectionalLightModule extends LightModule {
 	static type = "DirectionalLightModule";

@@ -2,7 +2,8 @@ import ModuleTypes from "./Core/ModuleTypes.js";
 import PointLightModule from "./PointLightModule.js";
 
 /**
- * Cone light from the module position.
+ * Cone light from the module position, along the module's local -Y axis ( down when not rotated ):
+ * rotate the module to aim it.
  */
 export default class SpotLightModule extends PointLightModule {
 	static type = "SpotLightModule";
