@@ -222,7 +222,7 @@ export default class AvatarModule extends ObjectModule {
 
 	/**
 	 * Chest pose from the head pose: same translation, rotation around the vertical axis only,
-	 * identity when the head looks toward -z.
+	 * identity when the head looks toward -z. Undefined when looking straight up or down.
 	 * @param {Pose} head
 	 * @returns {Pose}
 	 */
