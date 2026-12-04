@@ -14,6 +14,7 @@ export { default as uuid } from "./Core/uuid.js";
 export { default as LightModule } from "./LightModule.js";
 
 export { default as AmbientLightModule } from "./AmbientLightModule.js";
+export { default as AvatarModule } from "./AvatarModule.js";
 export { default as BezierCurveModule } from "./BezierCurveModule.js";
 export { default as BezierPatchModule } from "./BezierPatchModule.js";
 export { default as CameraModule } from "./CameraModule.js";
