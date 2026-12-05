@@ -14,6 +14,7 @@ export { default as uuid } from "./Core/uuid.js";
 export { default as LightModule } from "./LightModule.js";
 
 export { default as AmbientLightModule } from "./AmbientLightModule.js";
+export { default as AudioModule } from "./AudioModule.js";
 export { default as AvatarModule } from "./AvatarModule.js";
 export { default as BezierCurveModule } from "./BezierCurveModule.js";
 export { default as BezierPatchModule } from "./BezierPatchModule.js";
@@ -31,6 +32,7 @@ export { default as PingModule } from "./PingModule.js";
 export { default as ObjectModule } from "./ObjectModule.js";
 export { default as PointLightModule } from "./PointLightModule.js";
 export { default as PointsModule } from "./PointsModule.js";
+export { default as PositionalAudioModule } from "./PositionalAudioModule.js";
 export { default as PrimitiveModule } from "./PrimitiveModule.js";
 export { default as ScalarModule } from "./ScalarModule.js";
 export { default as SkeletonModule } from "./SkeletonModule.js";
