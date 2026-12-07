@@ -27,6 +27,7 @@ export { default as Image360Module } from "./Image360Module.js";
 export { default as ImageModule } from "./ImageModule.js";
 export { default as LineModule } from "./LineModule.js";
 export { default as MeshModule } from "./MeshModule.js";
+export { default as NoteModule } from "./NoteModule.js";
 export { default as OPrimitiveModule } from "./OPrimitiveModule.js";
 export { default as PingModule } from "./PingModule.js";
 export { default as ObjectModule } from "./ObjectModule.js";

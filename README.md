@@ -55,6 +55,7 @@ Copy `Core/TemplateModule.js`, which has the full checklist:
 | ObjectModule | TransformModule | scene graph: parent / children |
 | AmbientLightModule, PointLightModule, SpotLightModule, DirectionalLightModule | LightModule ( ObjectModule ) | |
 | OPrimitiveModule, MeshModule, ImageModule, Image360Module | ObjectModule | |
+| NoteModule | ObjectModule | string ( same as TextModule ), in the scene graph |
 | AudioModule | ObjectModule | audio file, loop, volume, playback `{ playing, offset, startTime }`: each peer computes the position from its own clock ( late joiners included ) |
 | PositionalAudioModule | AudioModule | ref / max distance, rolloff, distance model, directional cone; helper visibility ( local ) |
 | AvatarModule | ObjectModule | tracked user: role -> child part ( head, left, right, chest ), one `UPDATE_POSE` moves every part |
